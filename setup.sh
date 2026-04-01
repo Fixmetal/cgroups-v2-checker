@@ -35,7 +35,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 # Load centralized secrets if available
-[[ -f ~/.openshift-lab-secrets.env ]] && source ~/.openshift-lab-secrets.env
+# shellcheck disable=SC1091
+[[ -f ${HOME}/.openshift-lab-secrets.env ]] && source "${HOME}/.openshift-lab-secrets.env"
 
 # Configuration
 APP_NAME="cgroups-v2-checker"
